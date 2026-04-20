@@ -167,7 +167,7 @@ class JSONEncoder(object):
         if separators is not None:
             return separators
         if indent is not None:
-            return (',', ':')
+            return (',', ': ')
         return (cls.item_separator, cls.key_separator)
 
     @classmethod
