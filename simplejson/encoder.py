@@ -160,14 +160,15 @@ class JSONEncoder(object):
         indent and explicit separators arguments.
 
         When *separators* is not None, it is returned as-is.
-        When *indent* is set (pretty-printing), compact separators
-        are used to avoid redundant whitespace on each line.
+        When *indent* is set (pretty-printing), only the item
+        separator is compacted; the key separator keeps its trailing
+        space for the traditional ``": "`` formatting contract.
         Otherwise the class-level defaults are returned.
         """
         if separators is not None:
             return separators
         if indent is not None:
-            return (',', ':')
+            return (',', ': ')
         return (cls.item_separator, cls.key_separator)
 
     @classmethod
